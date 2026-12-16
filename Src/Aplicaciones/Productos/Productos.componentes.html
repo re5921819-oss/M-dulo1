@@ -1,0 +1,50 @@
+<ActionBar title="Productos">
+  <NavigationButton text="Menú" android.systemIcon="ic_menu_more" (tap)="abrirMenu()"></NavigationButton>
+  <ActionItem text="Menú" ios.position="left" (tap)="abrirMenu()"></ActionItem>
+</ActionBar>
+<GridLayout rows="auto, *" (loaded)="cargar()">
+
+  <GridLayout row="0" columns="*, auto" class="busqueda">
+
+    <TextField col="0" hint="Buscar por nombre" [(ngModel)]="textoBusqueda"
+      autocorrect="false" accessibilityLabel="Buscar por nombre"></TextField>
+    <Button col="1" text="Buscar" [isEnabled]="!animando" (tap)="buscar($any($event))"></Button>
+
+  </GridLayout>
+
+  <PullToRefresh row="1" (refresh)="refrescar($any($event))">
+    <ListView [items]="resultados" 
+              (loadMoreItems)="alFinal()" 
+              separatorColor="#dddddd"
+              >
+
+      <ng-template let-producto="item">
+
+        <FlexboxLayout flexDirection="column" class="producto">
+          <Label [text]="producto.nombre" textWrap="true"></Label>
+          <Label [text]="'Precio: ' + producto.precio.toFixed(2)">
+
+          </Label>
+
+          <GridLayout columns="auto, *, auto">
+
+            <Label col="0" text="Estado:" verticalAlignment="center">
+
+            </Label>
+
+            <TextField col="1" [(ngModel)]="producto.estadoEditable" estadoProducto
+              #estado="ngModel" hint="Activo o Inactivo" autocorrect="false"
+              accessibilityLabel="Estado del producto"></TextField>
+
+            <Button col="2" text="Guardar" *ngIf="producto.estadoEditable !== producto.estado"
+              (tap)="guardar(producto, estado)"></Button>
+          </GridLayout>
+          <Button text="Ver detalle" 
+                  horizontalAlignment="left" 
+                  (tap)="verDetalle(producto)"></Button>
+        </FlexboxLayout>
+
+      </ng-template>
+    </ListView>
+  </PullToRefresh>
+</GridLayout>
