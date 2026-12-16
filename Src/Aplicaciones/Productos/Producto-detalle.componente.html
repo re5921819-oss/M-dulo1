@@ -1,0 +1,20 @@
+<ActionBar title="Detalle"></ActionBar>
+<ScrollView>
+  <StackLayout class="contenido">
+    <StackLayout *ngIf="producto; else noEncontrado">
+      <Label [text]="producto.nombre" 
+             class="titulo" 
+             textWrap="true">
+      </Label>
+      <Label [text]="producto.descripcion" textWrap="true"></Label>
+    </StackLayout>
+    <ng-template #noEncontrado>
+      <Label text="Producto no encontrado" 
+             textWrap="true">
+      </Label>
+    </ng-template>
+    <Button text="Volver al listado" 
+            (tap)="volver()">
+    </Button>
+  </StackLayout>
+</ScrollView>
